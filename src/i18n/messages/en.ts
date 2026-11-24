@@ -438,9 +438,27 @@ export const en: Messages = {
   "onboarding.title": "Welcome to FlexStudy",
   "onboarding.subtitle":
     "Pick the starting point closest to your life. Everything can be changed later, without touching code.",
+  "onboarding.stepName": "Name",
+  "onboarding.stepAccount": "Account",
   "onboarding.step1": "Template",
   "onboarding.step2": "Adjust",
   "onboarding.step3": "Start",
+  "onboarding.nameTitle": "Hi, I'm Stabilo.",
+  "onboarding.nameBody":
+    "I'll be here through your day. What should I call you? Skip it if you'd rather decide later.",
+  "onboarding.nameLabel": "Your name",
+  "onboarding.namePlaceholder": "Name or nickname",
+  "onboarding.nameContinue": "Use this name",
+  "onboarding.accountTitle": "Want this synced?",
+  "onboarding.accountOptional": "Optional",
+  "onboarding.accountBody":
+    "With an account, your schedule and journal follow you to your phone and other PCs. Without one, everything still works on this device and you can turn it on later in Settings.",
+  "onboarding.accountSignedIn": "Signed in as {{email}}. Just continue.",
+  "onboarding.accountSkip": "Skip, use it without an account",
+  "onboarding.accountPlanTitle": "Your plan arrived from the account",
+  "onboarding.accountPlanBody":
+    "Blocks and categories from your account are already on this device, so there is no template to pick. You can change them any time in Settings.",
+
   "onboarding.chooseTitle": "Where would you like to start?",
   "onboarding.useTemplate": "Use this template",
   "onboarding.continue": "Continue",

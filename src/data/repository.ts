@@ -311,6 +311,7 @@ export interface SyncBatch {
   templates: { put: BlockTemplate[]; remove: string[] };
   instances: { put: BlockInstance[]; remove: string[] };
   reflections: { put: Reflection[]; remove: string[] };
+  journalSections: { put: JournalSection[]; remove: string[] };
   shiftEvents: { put: ShiftEvent[]; remove: string[] };
   switchEvents: { put: TemplateSwitchEvent[]; remove: string[] };
   settings: Settings | null;
@@ -332,6 +333,7 @@ export async function applySyncBatch(batch: SyncBatch): Promise<WriteOutcome> {
         db.templates,
         db.instances,
         db.reflections,
+        db.journalSections,
         db.shiftEvents,
         db.switchEvents,
         db.meta,
@@ -342,6 +344,7 @@ export async function applySyncBatch(batch: SyncBatch): Promise<WriteOutcome> {
           [db.templates, batch.templates],
           [db.instances, batch.instances],
           [db.reflections, batch.reflections],
+          [db.journalSections, batch.journalSections],
           [db.shiftEvents, batch.shiftEvents],
           [db.switchEvents, batch.switchEvents],
         ] as const;

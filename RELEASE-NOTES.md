@@ -7,6 +7,26 @@ Windows x64, Windows ARM64, dan Android.
 
 ---
 
+## 0.7.3 — 24 November 2026
+
+Bagian jurnal ikut tersinkron, dan dua langkah baru di awal sebelum masuk ke
+aplikasi: nama panggilan untuk Stabilo, lalu akun — keduanya bisa dilewati.
+
+### Yang baru
+
+- **Bagian jurnal ikut tersinkron.** Sebelumnya `journalSections` tidak pernah
+  masuk daftar jenis yang disinkronkan, jadi entri jurnal sampai ke perangkat
+  lain tetapi bagiannya tidak. Sekarang bagian ikut, sehingga entri tidak lagi
+  tampil di aliran default perangkat lain.
+- **Stabilo menyapa lebih dulu.** Sebelum memilih template, aplikasi menanyakan
+  nama panggilan. Nama itu dipakai Stabilo saat menyapa, dan boleh dilewati.
+- **Akun ditawarkan sekali di awal, opsional.** Satu layar untuk masuk dengan
+  email + kode verifikasi, dengan tombol lewati yang sama menonjol. Kalau akun
+  sudah punya rencana, aplikasi langsung memakainya alih-alih menanyakan
+  template lagi. Build tanpa konfigurasi Supabase melewati langkah ini sendiri.
+
+---
+
 ## 0.7.2 — 24 November 2026
 
 Perbaikan impor cadangan. Sejak 0.7.0, **Impor JSON dan "Atur ulang" selalu gagal**

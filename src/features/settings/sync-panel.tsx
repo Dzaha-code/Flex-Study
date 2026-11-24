@@ -57,7 +57,8 @@ function StatusLine() {
   );
 }
 
-function SignInForm() {
+/** Also used by onboarding, where the same form is the optional account step. */
+export function SignInForm() {
   const { t } = useI18n();
   const step = useSyncStore((state) => state.loginStep);
   const pendingEmail = useSyncStore((state) => state.pendingEmail);

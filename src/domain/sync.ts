@@ -3,6 +3,7 @@ import type {
   BlockTemplate,
   Category,
   CustomTemplate,
+  JournalSection,
   Reflection,
   Settings,
   ShiftEvent,
@@ -38,6 +39,7 @@ export type SyncKind =
   | "template"
   | "instance"
   | "reflection"
+  | "journalSection"
   | "shiftEvent"
   | "switchEvent"
   | "settings"
@@ -49,6 +51,7 @@ export const SYNC_KINDS: SyncKind[] = [
   "template",
   "instance",
   "reflection",
+  "journalSection",
   "shiftEvent",
   "switchEvent",
   "settings",
@@ -179,6 +182,7 @@ export interface SyncableState {
   templates: BlockTemplate[];
   instances: BlockInstance[];
   reflections: Reflection[];
+  journalSections: JournalSection[];
   shiftEvents: ShiftEvent[];
   switchEvents: TemplateSwitchEvent[];
   settings: Settings;
@@ -218,6 +222,7 @@ export function toSyncRows(state: SyncableState, metaStamp: string): SyncRow[] {
   entity("template", state.templates);
   entity("instance", state.instances);
   entity("reflection", state.reflections);
+  entity("journalSection", state.journalSections);
   entity("shiftEvent", state.shiftEvents);
   entity("switchEvent", state.switchEvents);
   rows.push({

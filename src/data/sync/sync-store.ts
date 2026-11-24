@@ -17,6 +17,7 @@ import {
   BlockTemplateSchema,
   CategorySchema,
   customTemplatesSchema,
+  JournalSectionSchema,
   ReflectionSchema,
   SettingsSchema,
   ShiftEventSchema,
@@ -106,6 +107,7 @@ function snapshot(): SyncableState {
     templates: state.templates,
     instances: state.instances,
     reflections: state.reflections,
+    journalSections: state.journalSections,
     shiftEvents: state.shiftEvents,
     switchEvents: state.switchEvents,
     settings: state.settings,
@@ -136,6 +138,7 @@ async function applyRows(rows: SyncRow[]): Promise<void> {
     templates: { put: [], remove: [] },
     instances: { put: [], remove: [] },
     reflections: { put: [], remove: [] },
+    journalSections: { put: [], remove: [] },
     shiftEvents: { put: [], remove: [] },
     switchEvents: { put: [], remove: [] },
     settings: null,
@@ -175,6 +178,14 @@ async function applyRows(rows: SyncRow[]): Promise<void> {
         else {
           const value = parse(ReflectionSchema, row.data);
           if (value) batch.reflections.put.push(value);
+        }
+        break;
+      }
+      case "journalSection": {
+        if (row.deleted) batch.journalSections.remove.push(row.id);
+        else {
+          const value = parse(JournalSectionSchema, row.data);
+          if (value) batch.journalSections.put.push(value);
         }
         break;
       }
@@ -230,6 +241,11 @@ async function applyRows(rows: SyncRow[]): Promise<void> {
     templates: upsert(state.templates, batch.templates.put, batch.templates.remove),
     instances: upsert(state.instances, batch.instances.put, batch.instances.remove),
     reflections: upsert(state.reflections, batch.reflections.put, batch.reflections.remove),
+    journalSections: upsert(
+      state.journalSections,
+      batch.journalSections.put,
+      batch.journalSections.remove,
+    ),
     shiftEvents: upsert(state.shiftEvents, batch.shiftEvents.put, batch.shiftEvents.remove),
     switchEvents: upsert(state.switchEvents, batch.switchEvents.put, batch.switchEvents.remove),
     settings: batch.settings ?? state.settings,
@@ -256,6 +272,7 @@ const adapter: SyncAdapter = {
         state.templates !== previous.templates ||
         state.instances !== previous.instances ||
         state.reflections !== previous.reflections ||
+        state.journalSections !== previous.journalSections ||
         state.shiftEvents !== previous.shiftEvents ||
         state.switchEvents !== previous.switchEvents ||
         state.settings !== previous.settings ||

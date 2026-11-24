@@ -24,6 +24,7 @@ function state(partial: Partial<SyncableState> = {}): SyncableState {
     templates: [],
     instances: [],
     reflections: [],
+    journalSections: [],
     shiftEvents: [],
     switchEvents: [],
     settings: baseSettings,
@@ -60,6 +61,22 @@ describe("toSyncRows", () => {
       onboardingCompleted: baseSettings.onboardingCompleted,
       tourCompleted: baseSettings.tourCompleted,
     });
+  });
+
+  it("carries journal sections, so an entry's section exists on every device", () => {
+    const section = {
+      id: "sec-1",
+      name: "PKL",
+      order: 0,
+      createdAt: "2026-11-01T00:00:00.000Z",
+      updatedAt: "2026-11-01T00:00:00.000Z",
+      schemaVersion: 1,
+    };
+    const rows = toSyncRows(state({ journalSections: [section] }), NOW);
+    const row = rows.find((item) => item.kind === "journalSection");
+    expect(row?.id).toBe("sec-1");
+    expect(row?.data).toEqual(section);
+    expect(row?.updatedAt).toBe(section.updatedAt);
   });
 });
 
@@ -161,6 +178,7 @@ describe("progress sync", () => {
         templates: [],
         instances: [],
         reflections: [],
+        journalSections: [],
         shiftEvents: [],
         switchEvents: [],
         settings: { ...baseSettings, tourCompleted: true },

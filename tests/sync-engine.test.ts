@@ -64,6 +64,7 @@ class Device {
       templates: [],
       instances: [],
       reflections: [],
+      journalSections: [],
       shiftEvents: [],
       switchEvents: [],
       settings: baseSettings,

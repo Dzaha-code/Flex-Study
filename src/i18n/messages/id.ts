@@ -445,9 +445,27 @@ export const id = {
   "onboarding.title": "Selamat datang di FlexStudy",
   "onboarding.subtitle":
     "Pilih titik awal yang paling mirip hidupmu. Semua bisa diubah setelahnya, tanpa menyentuh kode.",
+  "onboarding.stepName": "Nama",
+  "onboarding.stepAccount": "Akun",
   "onboarding.step1": "Template",
   "onboarding.step2": "Sesuaikan",
   "onboarding.step3": "Mulai",
+  "onboarding.nameTitle": "Halo, aku Stabilo.",
+  "onboarding.nameBody":
+    "Aku yang akan menemani harimu. Mau aku panggil siapa? Boleh dilewati kalau belum kepikiran.",
+  "onboarding.nameLabel": "Namamu",
+  "onboarding.namePlaceholder": "Nama atau panggilan",
+  "onboarding.nameContinue": "Pakai nama ini",
+  "onboarding.accountTitle": "Mau disinkronkan?",
+  "onboarding.accountOptional": "Opsional",
+  "onboarding.accountBody":
+    "Dengan akun, jadwal dan jurnalmu ikut ke HP dan PC lain. Tanpa akun, semuanya tetap jalan di perangkat ini saja dan bisa kamu nyalakan kapan pun di Atur.",
+  "onboarding.accountSignedIn": "Sudah masuk sebagai {{email}}. Tinggal lanjut.",
+  "onboarding.accountSkip": "Lewati, pakai tanpa akun",
+  "onboarding.accountPlanTitle": "Rencanamu sudah masuk dari akun",
+  "onboarding.accountPlanBody":
+    "Blok dan kategori dari akunmu sudah ada di perangkat ini, jadi tidak perlu memilih template lagi. Kamu bisa mengubahnya kapan saja di Atur.",
+
   "onboarding.chooseTitle": "Mau mulai dari mana?",
   "onboarding.useTemplate": "Pakai template ini",
   "onboarding.continue": "Lanjut",
