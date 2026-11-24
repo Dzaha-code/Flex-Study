@@ -216,6 +216,10 @@ export async function replaceAll(workspace: Workspace): Promise<WriteOutcome> {
         db.reflections,
         db.shiftEvents,
         db.switchEvents,
+        // Declared because the body below writes it: Dexie throws
+        // "Table journalSections not part of transaction" otherwise, which
+        // aborted the whole import and rolled back every row.
+        db.journalSections,
         db.meta,
       ],
       async () => {
@@ -272,6 +276,10 @@ export async function clearWorkspace(): Promise<WriteOutcome> {
         db.reflections,
         db.shiftEvents,
         db.switchEvents,
+        // Cleared below, so it has to be in scope for the same reason as in
+        // `replaceAll`; without it, "reset everything" aborted and left the
+        // rows in place.
+        db.journalSections,
         db.meta,
       ],
       async () => {

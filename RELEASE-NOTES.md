@@ -7,6 +7,26 @@ Windows x64, Windows ARM64, dan Android.
 
 ---
 
+## 0.7.2 — 24 November 2026
+
+Perbaikan impor cadangan. Sejak 0.7.0, **Impor JSON dan "Atur ulang" selalu gagal**
+tanpa pesan yang jelas: layar menampilkan "Penyimpanan gagal. Coba lagi.", data
+hasil impor terlihat sampai aplikasi ditutup, lalu hilang.
+
+### Perbaikan
+
+- **Impor JSON benar-benar tersimpan.** Penyebabnya transaksi Dexie di
+  `replaceAll()` menulis tabel `journalSections` yang tidak didaftarkan pada
+  daftar tabel transaksi, sehingga Dexie melempar
+  `Table journalSections not part of transaction` dan membatalkan seluruh
+  transaksi — kategori, template, blok, dan jurnal ikut di-rollback.
+- **"Atur ulang" juga berhenti gagal diam-diam.** `clearWorkspace()` punya
+  cacat yang sama: ia mengosongkan `journalSections` tanpa mendaftarkannya.
+
+Tidak ada perubahan format data. Cadangan lama tetap bisa diimpor.
+
+---
+
 ## 0.7.1 — 22 November 2026
 
 Pengingat untuk tugas berjam tetap, jadwalkan ulang untuk tugas yang terlambat,
