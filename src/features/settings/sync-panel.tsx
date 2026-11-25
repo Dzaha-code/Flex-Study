@@ -135,6 +135,18 @@ export function SignInForm() {
   );
 }
 
+/**
+ * Shown outside Settings too: without it, a device that signed in but never
+ * opened the sync panel sits on an empty screen while the engine waits for an
+ * answer it never gets to ask for.
+ */
+export function SyncChoiceBanner() {
+  const status = useSyncStore((state) => state.status);
+  const email = useSyncStore((state) => state.email);
+  if (status !== "needs-choice" || email === null) return null;
+  return <FirstSyncChoice />;
+}
+
 function FirstSyncChoice() {
   const { t } = useI18n();
   const resolve = useSyncStore((state) => state.resolveFirstSync);

@@ -7,6 +7,23 @@ Windows x64, Windows ARM64, dan Android.
 
 ---
 
+## 0.7.4 — 25 November 2026
+
+Nama tidak lagi diminta dua kali, dan sinkronisasi yang menunggu pilihan kini
+mengatakannya di halaman mana pun.
+
+### Perbaikan
+
+- **Satu isian nama saja.** Onboarding sempat menanyakan nama dua kali: sekali
+  di langkah "Nama" dan sekali lagi lewat Stabilo. Langkah "Nama" dihapus;
+  sekarang nama hanya diisi di prompt Stabilo, dan bisa dilewati.
+- **Pilihan sinkronisasi tidak lagi tersembunyi.** Saat sebuah perangkat yang
+  sudah punya data masuk ke akun yang juga sudah berisi, mesin sync berhenti
+  menunggu jawaban "pakai data akun" atau "gabungkan". Panelnya dulu hanya ada di
+  *Atur → Akun & sinkronisasi*, sehingga perangkat baru tampak kosong tanpa
+  penjelasan. Panel itu sekarang muncul di semua halaman begitu statusnya
+  `needs-choice`, termasuk di layar onboarding.
+
 ## 0.7.3 — 24 November 2026
 
 Bagian jurnal ikut tersinkron, dan dua langkah baru di awal sebelum masuk ke

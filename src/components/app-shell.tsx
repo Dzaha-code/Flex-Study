@@ -9,7 +9,7 @@ import { TaskReminderHost } from "@/features/reminder/task-reminder-host";
 import { UpdateBanner, UpdateSheet } from "@/features/update/update-host";
 import { FocusAlarmHost } from "@/features/today/focus-alarm";
 import { RunningBar } from "@/features/today/running-bar";
-import { SyncHost } from "@/features/settings/sync-panel";
+import { SyncChoiceBanner, SyncHost } from "@/features/settings/sync-panel";
 import { GuidedTour } from "@/features/tour/guided-tour";
 import { startTour } from "@/features/tour/tour-store";
 import type { ContentWidth } from "@/domain/types";
@@ -235,6 +235,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <UpdateBanner />
           <StorageNotice />
+          <SyncChoiceBanner />
           {children}
           <RunningBar />
         </main>

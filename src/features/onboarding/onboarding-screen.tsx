@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { TextInput } from "@/components/ui/field";
 import { IconCheck, IconPlay } from "@/components/ui/icons";
 import { Chip, Panel } from "@/components/ui/surface";
 import { useAppStore } from "@/data/store";
@@ -12,12 +11,11 @@ import { useI18n, type MessageKey } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { pickLocalized, TEMPLATES } from "@/templates";
 import { BlockListEditor } from "@/features/settings/plan-editor";
-import { SignInForm } from "@/features/settings/sync-panel";
+import { SignInForm, SyncChoiceBanner } from "@/features/settings/sync-panel";
 
-type Step = "name" | "account" | "template" | "tune" | "ready";
+type Step = "account" | "template" | "tune" | "ready";
 
 const STEP_LABELS: Record<Step, MessageKey> = {
-  name: "onboarding.stepName",
   account: "onboarding.stepAccount",
   template: "onboarding.step1",
   tune: "onboarding.step2",
@@ -25,16 +23,17 @@ const STEP_LABELS: Record<Step, MessageKey> = {
 };
 
 /**
- * Onboarding without an account, and without a dead end: Stabilo asks for a
- * name, the account is offered once and can be skipped, then a template, then
- * Today with the first block already live.
+ * Onboarding without an account, and without a dead end: the account is offered
+ * once and can be skipped, then a template, then Today with the first block
+ * already live.
+ *
+ * The name is not asked here. Stabilo asks for it in its own prompt, and asking
+ * twice made people type it twice for no reason.
  */
 export function OnboardingScreen() {
   const { t, locale } = useI18n();
   const applyTemplate = useAppStore((state) => state.applyTemplate);
   const updateSettings = useAppStore((state) => state.updateSettings);
-  const updateStabilo = useAppStore((state) => state.updateStabilo);
-  const stabilo = useAppStore((state) => state.stabilo);
   const blockTemplates = useAppStore((state) => state.templates);
   const instances = useAppStore((state) => state.instances);
   const categories = useAppStore((state) => state.categories);
@@ -52,15 +51,14 @@ export function OnboardingScreen() {
     void initSync();
   }, [initSync]);
 
-  const [step, setStep] = useState<Step>("name");
-  const [name, setName] = useState(stabilo.nickname);
+  const [step, setStep] = useState<Step>(configured ? "account" : "template");
   // Whether the account already brought a plan along. Captured when leaving the
   // account step, so choosing a template later cannot flip it mid-render.
   const [planFromAccount, setPlanFromAccount] = useState(false);
 
   const order: Step[] = configured
-    ? ["name", "account", "template", "tune", "ready"]
-    : ["name", "template", "tune", "ready"];
+    ? ["account", "template", "tune", "ready"]
+    : ["template", "tune", "ready"];
   const index = order.indexOf(step);
 
   const go = (next: Step) => setStep(next);
@@ -111,56 +109,10 @@ export function OnboardingScreen() {
         {t("onboarding.stepLabel", { current: index + 1, total: order.length })}
       </p>
 
-      {step === "name" ? (
-        <Panel className="flex flex-col gap-4">
-          <div className="flex items-start gap-3">
-            <span
-              aria-hidden="true"
-              className="mt-1 flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-surface text-accent"
-            >
-              <span className="size-2.5 rounded-full bg-accent" />
-            </span>
-            <div className="flex flex-col gap-1">
-              <h2 className="text-title">{t("onboarding.nameTitle")}</h2>
-              <p className="measure text-meta text-ink-muted">{t("onboarding.nameBody")}</p>
-            </div>
-          </div>
-          <form
-            className="flex flex-col gap-3"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void updateStabilo({ nickname: name.trim() }).then(() => {
-                go(configured ? "account" : "template");
-              });
-            }}
-          >
-            <TextInput
-              label={t("onboarding.nameLabel")}
-              placeholder={t("onboarding.namePlaceholder")}
-              maxLength={24}
-              autoComplete="given-name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              autoFocus
-              className="max-w-sm"
-            />
-            <div className="flex flex-wrap gap-2">
-              <Button type="submit">{t("onboarding.nameContinue")}</Button>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => {
-                  void updateStabilo({ nickname: "" }).then(() => {
-                    go(configured ? "account" : "template");
-                  });
-                }}
-              >
-                {t("common.skip")}
-              </Button>
-            </div>
-          </form>
-        </Panel>
-      ) : null}
+      {/* Signing in here can land on a choice between this device and the
+          account; asking it now is better than letting the template step
+          overwrite a plan that is still in flight. */}
+      <SyncChoiceBanner />
 
       {step === "account" ? (
         <Panel className="flex flex-col gap-4">
