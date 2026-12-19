@@ -78,6 +78,23 @@ export async function signOut(): Promise<void> {
   await client.auth.signOut();
 }
 
+/**
+ * How many rows the account actually holds. Row-level security keeps this to
+ * the signed-in person's rows, so a plain count is enough.
+ *
+ * This exists because "the other device shows nothing" has two very different
+ * causes — nothing was pushed, or nothing was pulled — and they look identical
+ * on screen.
+ */
+export async function countRemoteRows(): Promise<number> {
+  const client = await getClient();
+  const { count, error } = await client
+    .from("sync_rows")
+    .select("id", { count: "exact", head: true });
+  if (error) throw error;
+  return count ?? 0;
+}
+
 interface DbRow {
   kind: string;
   id: string;

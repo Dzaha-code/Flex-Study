@@ -720,6 +720,7 @@ export const en: Messages = {
   "sync.status.error": "Sync failed, retrying automatically. ({{message}})",
   "sync.status.idle": "Waiting for the first sync…",
   "sync.live": "Live updates on",
+  "sync.remoteRows": "The account holds {{count}} rows",
   "sync.syncNow": "Sync now",
   "sync.signOut": "Sign out",
   "sync.signOutBody": "Your data stays on this device. It only stops syncing until you sign in again.",

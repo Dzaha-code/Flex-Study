@@ -27,6 +27,7 @@ import {
 import { MATERIALISE_DAYS, useAppStore } from "../store";
 import { SyncEngine, type PersistedSyncState, type SyncAdapter, type SyncSnapshot } from "./engine";
 import {
+  countRemoteRows,
   currentSession,
   getClient,
   onSessionChange,
@@ -295,6 +296,9 @@ interface SyncUiState extends SyncSnapshot {
   pendingEmail: string;
   busy: boolean;
   loginError: LoginErrorCode | null;
+  /** Rows the account holds, for telling "nothing pushed" from "nothing pulled". */
+  remoteRows: number | null;
+  refreshRemoteRows: () => Promise<void>;
 
   init: () => Promise<void>;
   sendCode: (email: string) => Promise<boolean>;
@@ -393,6 +397,7 @@ export const useSyncStore = create<SyncUiState>((set, get) => {
     email: null,
     loginStep: "email",
     pendingEmail: "",
+    remoteRows: null,
     busy: false,
     loginError: null,
 
@@ -449,6 +454,14 @@ export const useSyncStore = create<SyncUiState>((set, get) => {
 
     resolveFirstSync: async (choice) => {
       await engine?.resolveFirstSync(choice);
+    },
+
+    refreshRemoteRows: async () => {
+      try {
+        set({ remoteRows: await countRemoteRows() });
+      } catch {
+        set({ remoteRows: null });
+      }
     },
 
     signOut: async () => {

@@ -182,7 +182,15 @@ export function SyncPanel() {
   const status = useSyncStore((state) => state.status);
   const syncNow = useSyncStore((state) => state.syncNow);
   const signOut = useSyncStore((state) => state.signOut);
+  const remoteRows = useSyncStore((state) => state.remoteRows);
+  const refreshRemoteRows = useSyncStore((state) => state.refreshRemoteRows);
   const [confirmSignOut, setConfirmSignOut] = useState(false);
+
+  // "Nothing on the other device" is either nothing pushed or nothing pulled;
+  // the row count separates the two without needing a browser console.
+  useEffect(() => {
+    if (email !== null) void refreshRemoteRows();
+  }, [email, status, refreshRemoteRows]);
 
   return (
     <Panel data-tour="settings-sync">
@@ -197,6 +205,11 @@ export function SyncPanel() {
           <div className="flex flex-col gap-1">
             <p className="text-body">{t("sync.signedInAs", { email })}</p>
             <StatusLine />
+            {remoteRows === null ? null : (
+              <p className="text-meta text-ink-muted">
+                {t("sync.remoteRows", { count: remoteRows })}
+              </p>
+            )}
           </div>
           {status === "needs-choice" ? <FirstSyncChoice /> : null}
           <div className="flex flex-wrap gap-2">

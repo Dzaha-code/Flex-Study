@@ -733,6 +733,7 @@ export const id = {
   "sync.status.error": "Sinkronisasi gagal, mencoba lagi otomatis. ({{message}})",
   "sync.status.idle": "Menunggu sinkronisasi pertama…",
   "sync.live": "Realtime aktif",
+  "sync.remoteRows": "Akun menyimpan {{count}} baris",
   "sync.syncNow": "Sinkronkan sekarang",
   "sync.signOut": "Keluar",
   "sync.signOutBody": "Data di perangkat ini tetap ada. Perangkat ini hanya berhenti menyinkronkan sampai kamu masuk lagi.",

@@ -7,6 +7,19 @@ Windows x64, Windows ARM64, dan Android.
 
 ---
 
+## 0.7.5 — 25 November 2026
+
+Satu angka di panel akun yang memisahkan dua penyebab yang selama ini terlihat
+sama: "tidak ada yang dikirim" dan "tidak ada yang diterima".
+
+### Yang baru
+
+- **Panel akun menyebutkan berapa baris yang benar-benar tersimpan di akun.**
+  Kalau angkanya 0 padahal perangkat ini penuh data, berarti dorongannya belum
+  pernah sampai ke server — masalahnya di perangkat pengirim. Kalau angkanya
+  besar tetapi perangkat lain kosong, berarti tarikannya yang gagal. Angka ini
+  diperbarui setiap panel dibuka dan setiap status sync berubah.
+
 ## 0.7.4 — 25 November 2026
 
 Nama tidak lagi diminta dua kali, dan sinkronisasi yang menunggu pilihan kini
